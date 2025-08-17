@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: YandexTaxiScheduler
+  datasource:
+    url: jdbc:postgresql://postgres:5432/taxi
+    username: postgres
+    password: postgres
+    hikari:
+      auto-commit: false
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+coordinate:
+  start-longitude: 50.189683
+  start-latitude: 53.222579
+  finish-longitude: 50.102834
+  finish-latitude: 53.199131
+
+yandex:
+  url: https://taxi-routeinfo.taxi.yandex.net/taxi_info
+  clid: ${CLID}
+  apiKey: ${APIKEY}
+
+server:
+  port: 8081
