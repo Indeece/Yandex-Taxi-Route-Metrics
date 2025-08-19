@@ -1,5 +1,6 @@
 package ru.indeece.yandextaxischeduler.scheduler;
 
+import io.micrometer.core.annotation.Timed;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,7 @@ public class YandexScheduler {
     private final CoordinateProperties coordinateProperties;
     private final TaxiService taxiService;
 
+    @Timed("schedulerTaxi")
     @Scheduled(fixedDelay = 30_000)
     public void updatePrice() {
 

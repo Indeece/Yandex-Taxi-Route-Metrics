@@ -21,3 +21,33 @@ services:
       - postgres-data:/var/lib/postgresql/data
     networks:
       - indeece
+
+  scheduler:
+    build: .
+    restart: always
+    ports:
+      - "8081:8081"
+    env_file:
+      - .env
+    networks:
+      - indeece
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - 9090:9090
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - indeece
+
+  grafana:
+    image: grafana/grafana:7.4.3
+    platform: linux/amd64
+    ports:
+      - 3000:3000
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - indeece

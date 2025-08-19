@@ -28,3 +28,13 @@ yandex:
 
 server:
   port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health
+  metrics:
+    distribution:
+      percentiles-histogram:
+        "[http.server.requests]": true

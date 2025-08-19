@@ -1,5 +1,10 @@
+FROM maven:3.9.4-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY . .
+RUN mvn clean package -DskipTests
+
 FROM openjdk:21-jdk-slim
 WORKDIR /app
-COPY target/auth-service-0.0.1-SNAPSHOT.jar auth-service.jar
+COPY --from=build /app/target/*.jar YandexTaxiScheduler.jar
 EXPOSE 8081
-ENTRYPOINT ["java", "-jar", "auth-service.jar"]
+ENTRYPOINT ["java", "-jar", "YandexTaxiScheduler.jar"]
